@@ -1,0 +1,62 @@
+.contenedor_pagina {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 150px;
+}
+
+.contenido_pagina {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px 80px 20px;
+    z-index: 2;
+    text-align: center;
+}
+
+.titulo_pagina {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5.5rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    background: linear-gradient(135deg, #ff6b8b 0%, #ffc3a0 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 15px rgba(255, 107, 139, 0.25);
+    animation: festiveFloat 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes festiveFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    33% {
+        transform: translateY(-12px) rotate(-1.5deg) scale(1.05);
+    }
+
+    66% {
+        transform: translateY(-6px) rotate(1.5deg) scale(1.02);
+    }
+}
+
+.subtitulo_pagina {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.5rem;
+    color: #4a2c35;
+    background: rgba(255, 255, 255, 0.4);
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+
+.seccion_carruseles {
+    width: 100%;
+    margin-top: 40px;
+}

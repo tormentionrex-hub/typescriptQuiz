@@ -1,0 +1,443 @@
+/* ===============================
+   ESTILOS DE LA VISTA INICIO
+================================== */
+
+.contenedor_principal {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-color: transparent;
+    padding-top: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+/* Contenedor de las 3 columnas */
+.grid_bento {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    width: 100%;
+    max-width: 98%;
+    margin: 0 auto;
+    padding: 0 10px;
+    z-index: 2;
+}
+
+/* Cada columna maneja sus propias tarjetas de manera vertical */
+.columna_bento {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Tarjeta principal que recubre la imagen y la etiqueta */
+.tarjeta_bento {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 18px rgba(255, 107, 139, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: auto;
+    text-decoration: none;
+    /* Quitamos estilo inline */
+}
+
+.tarjeta_bento:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 107, 139, 0.2);
+}
+
+/* Imágenes dentro de las tarjetas grandes */
+.imagen_bento {
+    width: 100%;
+    object-fit: cover;
+    flex-grow: 1;
+    font-family: 'Quicksand', sans-serif;
+    position: relative;
+    color: transparent;
+}
+
+/* Imágenes dentro de las tarjetas pequeñitas */
+.tarjeta_mini_bento img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    font-family: 'Quicksand', sans-serif;
+    position: relative;
+    color: transparent;
+}
+
+/* Estilo para imágenes rotas */
+.imagen_bento::after,
+.tarjeta_mini_bento img::after {
+    content: attr(alt);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffe4eb;
+    color: #b55c70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 2;
+}
+
+/* Alturas asimétricas */
+.imagen_alta {
+    height: 520px;
+}
+
+.imagen_corta {
+    height: 320px;
+}
+
+/* Etiqueta inferior rosa */
+.etiqueta_bento {
+    background-color: #cc7f90;
+    color: #ffffff;
+    text-align: center;
+    padding: 22px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+}
+
+/* Fila interna */
+.fila_bento {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    flex-grow: 1;
+}
+
+/* Recuadros sin texto */
+.tarjeta_mini_bento {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(255, 107, 139, 0.1);
+    height: 100%;
+    transition: transform 0.3s ease;
+}
+
+.tarjeta_mini_bento:hover {
+    transform: scale(1.02);
+}
+
+.tarjeta_mini_bento img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===============================
+   SECCIÓN ANUNCIO (ENVÍOS)
+================================== */
+.seccion_anuncio {
+    width: 100%;
+    max-width: 95%;
+    margin: 80px auto 40px auto;
+    background-color: #ededed;
+    border-radius: 40px;
+    padding: 70px 60px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.seccion_anuncio:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 60px rgba(204, 127, 144, 0.25);
+}
+
+.seccion_anuncio::before {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 182, 193, 0.3) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    animation: animarBrillo 5s infinite alternate ease-in-out;
+}
+
+@keyframes animarBrillo {
+    0% {
+        transform: scale(0.8) translate(0, 0);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.4) translate(-30px, 30px);
+        opacity: 1;
+    }
+}
+
+.contenido_anuncio {
+    max-width: 800px;
+    position: relative;
+    z-index: 3;
+}
+
+.titulo_anuncio {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #0d0d0d;
+    margin-bottom: 25px;
+    letter-spacing: -1px;
+}
+
+.titulo_anuncio span {
+    color: #b55c70;
+}
+
+.subtitulo_anuncio {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.6rem;
+    color: #333333;
+    margin-bottom: 45px;
+    font-weight: 500;
+}
+
+.boton_anuncio {
+    background-color: #b55c70;
+    color: #ffffff;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    border: none;
+    padding: 20px 45px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-transform: uppercase;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+    letter-spacing: 1.5px;
+}
+
+.boton_anuncio:hover {
+    background-color: #cc7f90;
+    transform: translateY(-5px) scale(1.04);
+    box-shadow: 0 12px 30px rgba(181, 92, 112, 0.5);
+}
+
+.boton_anuncio:active {
+    transform: translateY(2px) scale(0.98);
+    box-shadow: 0 3px 10px rgba(181, 92, 112, 0.4);
+}
+
+.imagen_contenedor_anuncio {
+    width: 380px;
+    height: 380px;
+    border-radius: 35px;
+    overflow: hidden;
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transform: rotate(3deg);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.seccion_anuncio:hover .imagen_contenedor_anuncio {
+    transform: rotate(-2deg) scale(1.03);
+}
+
+.imagen_anuncio {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    color: transparent;
+    font-family: 'Quicksand', sans-serif;
+}
+
+.imagen_anuncio::after {
+    content: attr(alt);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ffe4eb 0%, #fbd1dc 100%);
+    color: #b55c70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    padding: 30px;
+    box-sizing: border-box;
+    z-index: 2;
+    border: 3px dashed #cc7f90;
+    border-radius: 35px;
+}
+
+/* ===============================
+   SECCIÓN MENÚ DE ICONOS
+================================== */
+.seccion_menu {
+    width: 100%;
+    max-width: 95%;
+    margin: 40px auto 80px auto;
+    background-color: #fdf5f6;
+    border-radius: 40px;
+    padding: 70px 60px;
+    box-shadow: 0 15px 40px rgba(204, 127, 144, 0.12);
+}
+
+.titulo_menu {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+    text-align: left;
+}
+
+.grid_iconos_menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 40px 20px;
+    justify-content: center;
+}
+
+.item_menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-decoration: none;
+    /* Estilo removido del JSX */
+}
+
+.item_menu:hover {
+    transform: translateY(-8px);
+}
+
+.caja_icono_menu {
+    width: 170px;
+    height: 170px;
+    background-color: #ecc7ce;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 18px;
+    color: #1a1a1a;
+    box-shadow: 0 8px 25px rgba(236, 199, 206, 0.3);
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+/* Estilos para las imagenes de los iconos */
+.caja_icono_menu img {
+    width: 70px;
+    height: 70px;
+    opacity: 0.85;
+}
+
+.item_menu:hover .caja_icono_menu {
+    background-color: #e5bdc4;
+    box-shadow: 0 15px 35px rgba(236, 199, 206, 0.5);
+}
+
+.texto_menu {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #cc7f90;
+    max-width: 180px;
+    line-height: 1.3;
+}
+
+
+/* ===============================
+   RESPONSIVO / MÓVIL
+================================== */
+@media screen and (max-width: 992px) {
+    .grid_bento {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .grid_bento {
+        grid-template-columns: 1fr;
+    }
+
+    .imagen_alta,
+    .imagen_corta {
+        height: 350px;
+    }
+
+    .seccion_anuncio,
+    .seccion_menu {
+        margin: 40px auto;
+        width: 95%;
+        padding: 40px 20px;
+        border-radius: 25px;
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+        box-sizing: border-box;
+    }
+
+    .imagen_contenedor_anuncio {
+        width: 100%;
+        max-width: 300px;
+        height: 300px;
+        transform: rotate(0);
+    }
+
+    .seccion_anuncio:hover .imagen_contenedor_anuncio {
+        transform: scale(1.02);
+    }
+
+    .titulo_anuncio {
+        font-size: 2.2rem;
+    }
+
+    .subtitulo_anuncio {
+        font-size: 1.2rem;
+    }
+
+    .grid_iconos_menu {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 15px;
+    }
+
+    .caja_icono_menu {
+        width: 140px;
+        height: 140px;
+    }
+
+    .titulo_menu {
+        font-size: 2rem;
+        text-align: center;
+    }
+}

@@ -1,0 +1,364 @@
+/* ===============================
+   IMPORTACIÓN DE FUENTES GOOGLE
+================================== */
+@font-face {
+    font-family: 'Dancing Script';
+    src: url('../Font/DancingScript.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Quicksand';
+    src: url('../Font/Quicksand.ttf') format('truetype');
+    font-weight: 600 700;
+    font-style: normal;
+}
+
+/* ===============================
+   DISEÑO BASE GLOBAL Y CONSTANTES
+================================== */
+:root {
+    --nav_primario: #ff6b8b;
+    --nav_secundario: #ff477e;
+    --nav_fondo: #fff5f7;
+    --nav_texto: #4a2c35;
+    --nav_cristal: rgba(255, 195, 210, 0.75);
+    --nav_cristal_borde: rgba(255, 107, 139, 0.25);
+}
+
+.navegacion *,
+.navegacion *::before,
+.navegacion *::after {
+    box-sizing: border-box;
+}
+
+/* ===============================
+   CONTENEDOR PRINCIPAL DEL NAVBAR
+================================== */
+.navegacion {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: #fff0f5;
+    /* Un rosita claro y dulce */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 3px solid #ffdae9;
+    box-shadow: 0 4px 20px rgba(255, 107, 139, 0.15);
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.contenedor_navegacion {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+}
+
+/* ===============================
+   SECCIÓN IZQUIERDA: LOGO IMAGEN
+================================== */
+.logo_navegacion {
+    display: flex;
+    align-items: center;
+}
+
+.enlace_logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.enlace_logo:hover {
+    transform: scale(1.03);
+}
+
+.imagen_logo {
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--nav_primario);
+    box-shadow: 0 6px 15px rgba(255, 107, 139, 0.35);
+    transition: transform 0.3s ease;
+}
+
+.contenedor_texto_logo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.titulo_logo {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--nav_texto);
+    line-height: 1;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.subtitulo_logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.3rem;
+    color: var(--nav_primario);
+    font-weight: 700;
+    line-height: 0.9;
+    margin-top: 1px;
+    text-shadow: 1px 1px 2px rgba(255, 107, 139, 0.2);
+}
+
+/* ===============================
+   SECCIÓN CENTRAL: ENLACES
+================================== */
+.menu_navegacion {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+}
+
+.item_navegacion {
+    position: relative;
+}
+
+.enlace_navegacion {
+    font-family: 'Quicksand', sans-serif;
+    text-decoration: none;
+    color: var(--nav_texto);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.enlace_navegacion::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--nav_primario);
+    transition: width 0.3s ease;
+    border-radius: 10px;
+}
+
+.enlace_navegacion:hover {
+    color: var(--nav_primario);
+}
+
+.enlace_navegacion:hover::after {
+    width: 100%;
+}
+
+/* ===============================
+   DROPDOWN MENU PRODUCTOS
+================================== */
+.desplegable {
+    position: relative;
+}
+
+.activador_desplegable {
+    cursor: pointer;
+}
+
+.menu_desplegable {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--nav_cristal);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--nav_cristal_borde);
+    min-width: 240px;
+    box-shadow: 0 10px 25px rgba(255, 107, 139, 0.2);
+    border-radius: 15px;
+    padding: 12px 0;
+    list-style: none;
+    z-index: 1000;
+    text-align: center;
+}
+
+.desplegable:hover .menu_desplegable {
+    display: block;
+    animation: aparecerDesplegable 0.3s ease;
+}
+
+@keyframes aparecerDesplegable {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.menu_desplegable li {
+    width: 100%;
+}
+
+.item_desplegable {
+    display: block;
+    padding: 12px 20px;
+    color: #c2185b;
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.4);
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 800;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.item_desplegable:hover {
+    background-color: var(--nav_primario);
+    color: #fff;
+}
+
+/* ===============================
+   SECCIÓN DERECHA: BOTONES DE ACCIÓN
+================================== */
+.acciones_navegacion {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+}
+
+.boton_login {
+    text-decoration: none;
+    color: var(--nav_primario);
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid var(--nav_primario);
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background-color: transparent;
+}
+
+.boton_login:hover {
+    background-color: var(--nav_primario);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(255, 107, 139, 0.3);
+}
+
+.boton_registro {
+    text-decoration: none;
+    background-color: var(--nav_primario);
+    color: #fff;
+    font-weight: 700;
+    padding: 0.6rem 1.4rem;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(255, 107, 139, 0.4);
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.boton_registro:hover {
+    background-color: var(--nav_secundario);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(255, 71, 126, 0.5);
+}
+
+.boton_salir {
+    background: none;
+    border: 2px solid #ff4d4d;
+    color: #ff4d4d;
+    padding: 0.6rem 1.4rem;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton_salir:hover {
+    background: #ff4d4d;
+    color: white;
+    box-shadow: 0 4px 12px rgba(255, 77, 77, 0.4);
+}
+
+@media screen and (max-width: 768px) {
+    .contenedor_navegacion {
+        padding: 0 1rem;
+    }
+
+    .menu_navegacion {
+        display: none;
+    }
+
+    .acciones_navegacion {
+        display: none;
+    }
+}
+
+/* ===============================
+   PERFIL DE USUARIO NAV
+================================== */
+.info_usuario_nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-right: 15px;
+    padding: 0.4rem;
+    transition: all 0.3s ease;
+}
+
+.info_usuario_nav:hover {
+    transform: scale(1.02);
+}
+
+.imagen_usuario_nav {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.texto_usuario_nav {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nombre_nav {
+    margin: 0;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--nav_texto);
+    line-height: 1.2;
+}
+
+.rol_nav {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--nav_primario);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
